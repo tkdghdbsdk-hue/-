@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>드론영상</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'맑은 고딕';
+    min-height:100vh;
+    background:
+    linear-gradient(
+    135deg,
+    #ff758c,
+    #42a5f5
+    );
+    overflow-x:hidden;
+}
+
+/* 네비게이션 */
+
+nav{
+    width:90%;
+    margin:25px auto;
+    padding:18px;
+    border-radius:22px;
+    background:
+    rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    box-shadow:
+    0 0 25px rgba(0,0,0,0.15);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:45px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.25s;
+}
+
+nav a:hover{
+    opacity:0.7;
+    transform:scale(1.05);
+}
+
+/* 메인 */
+
+.container{
+    width:90%;
+    margin:auto;
+    text-align:center;
+    color:white;
+    padding-bottom:60px;
+}
+
+.container h1{
+    font-size:65px;
+    margin-top:25px;
+    margin-bottom:18px;
+    text-shadow:
+    0 0 18px rgba(0,0,0,0.25);
+}
+
+.container p{
+    font-size:24px;
+    margin-bottom:40px;
+    line-height:1.6;
+}
+
+/* 영상 박스 */
+
+.video-box{
+    width:100%;
+    max-width:980px;
+    margin:auto;
+    border-radius:35px;
+    overflow:hidden;
+    box-shadow:
+    0 0 40px rgba(0,0,0,0.3);
+    position:relative;
+}
+
+/* 유튜브 */
+
+.video-box iframe{
+    width:100%;
+    height:560px;
+    border:none;
+    display:block;
+}
+
+/* 아래 장식 */
+
+.bottom-text{
+    margin-top:35px;
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* 떠다니는 원 */
+
+.circle{
+    position:fixed;
+    border-radius:50%;
+    background:
+    rgba(255,255,255,0.15);
+    z-index:-1;
+}
+
+.circle1{
+    width:220px;
+    height:220px;
+    top:-60px;
+    left:-60px;
+}
+
+.circle2{
+    width:300px;
+    height:300px;
+    bottom:-100px;
+    right:-100px;
+}
+
+.circle3{
+    width:140px;
+    height:140px;
+    top:40%;
+    left:8%;
+}
+
+/* 모바일 */
+
+@media(max-width:768px){
+
+nav{
+    width:94%;
+    padding:15px;
+}
+
+nav ul{
+    gap:18px;
+}
+
+nav a{
+    font-size:15px;
+}
+
+.container h1{
+    font-size:42px;
+}
+
+.container p{
+    font-size:18px;
+}
+
+.video-box{
+    border-radius:22px;
+}
+
+.video-box iframe{
+    height:240px;
+}
+
+.bottom-text{
+    font-size:16px;
+}
+
+.circle1{
+    width:120px;
+    height:120px;
+}
+
+.circle2{
+    width:170px;
+    height:170px;
+}
+
+.circle3{
+    width:90px;
+    height:90px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 배경 원 -->
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<!-- 메뉴 -->
+
+<nav>
+
+<ul>
+
+<li>
+<a href="홈.html">
+홈
+</a>
+</li>
+
+<li>
+<a href="드론영상.html">
+드론영상
+</a>
+</li>
+
+<li>
+<a href="드론사진.html">
+드론사진
+</a>
+</li>
+
+<li>
+<a href="드론게임.html">
+드론게임
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- 메인 -->
+
+<div class="container">
+
+<h1>
+🚁 DRONE VIDEO
+</h1>
+
+<p>
+하늘 위를 자유롭게 나는<br>
+멋진 드론 영상을 감상해보세요!
+</p>
+
+<!-- 영상 -->
+
+<div class="video-box">
+
+<iframe
+src="https://www.youtube.com/embed/CcGcHO79czo?si=9WrzastvOV3-RaBH"
+title="YouTube video player"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<div class="bottom-text">
+
+✨ 드론의 환상적인 비행을 즐겨보세요 ✨
+
+</div>
+
+</div>
+
+</body>
+
+</html>

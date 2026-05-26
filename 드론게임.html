@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>드론 러시 모바일</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    overflow:hidden;
+    font-family:'맑은 고딕';
+    background:
+    linear-gradient(135deg,#7d5fff,#4bcffa,#ff7979);
+    touch-action:none;
+}
+
+/* 시작화면 */
+
+.start-screen{
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(135deg,#7d5fff,#4bcffa,#ff7979);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.start-box{
+    width:90%;
+    max-width:450px;
+    padding:35px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    text-align:center;
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.2);
+}
+
+.start-box h1{
+    font-size:46px;
+    margin-bottom:18px;
+}
+
+.start-box p{
+    font-size:20px;
+    line-height:1.7;
+    margin-bottom:28px;
+}
+
+.start-btn{
+    border:none;
+    background:white;
+    color:#7d5fff;
+    padding:16px 45px;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* 상단 */
+
+.top-ui{
+    width:95%;
+    margin:15px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.score-box{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.life-box{
+    font-size:30px;
+}
+
+/* 게임 */
+
+.game-area{
+    width:95%;
+    height:78vh;
+    margin:auto;
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+    background:
+    linear-gradient(#74d4ff,#dff9fb);
+    box-shadow:0 0 40px rgba(0,0,0,0.25);
+}
+
+/* 햇님 */
+
+.sun{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#ffd93d;
+    position:absolute;
+    top:18px;
+    right:20px;
+    box-shadow:0 0 50px #ffe66d;
+}
+
+/* 구름 */
+
+.cloud{
+    position:absolute;
+    color:white;
+    opacity:0.9;
+    animation:cloudMove linear infinite;
+}
+
+.cloud1{
+    top:30px;
+    font-size:40px;
+    animation-duration:16s;
+}
+
+.cloud2{
+    top:120px;
+    font-size:55px;
+    animation-duration:22s;
+}
+
+.cloud3{
+    top:230px;
+    font-size:42px;
+    animation-duration:18s;
+}
+
+@keyframes cloudMove{
+
+from{
+    left:120%;
+}
+
+to{
+    left:-40%;
+}
+
+}
+
+/* 바닥 */
+
+.ground{
+    width:100%;
+    height:90px;
+    position:absolute;
+    bottom:0;
+    background:
+    linear-gradient(
+    to bottom,
+    #66f09b,
+    #26b85a
+    );
+}
+
+/* 꽃 */
+
+.flower{
+    position:absolute;
+    bottom:8px;
+    width:42px;
+    height:42px;
+}
+
+.flower .petal{
+    width:18px;
+    height:18px;
+    background:#ffb8e0;
+    border-radius:50%;
+    position:absolute;
+}
+
+.flower .p1{
+    top:0;
+    left:12px;
+}
+
+.flower .p2{
+    top:12px;
+    left:0;
+}
+
+.flower .p3{
+    top:12px;
+    right:0;
+}
+
+.flower .p4{
+    bottom:0;
+    left:12px;
+}
+
+.flower .center{
+    width:14px;
+    height:14px;
+    background:#ffd93d;
+    border-radius:50%;
+    position:absolute;
+    top:14px;
+    left:14px;
+}
+
+/* 드론 */
+
+.drone{
+    width:110px;
+    height:75px;
+    position:absolute;
+    left:40px;
+    top:200px;
+    transition:0.03s;
+}
+
+.drone-body{
+    width:58px;
+    height:24px;
+    background:
+    linear-gradient(90deg,#555,#aaa);
+    border-radius:20px;
+    position:absolute;
+    left:26px;
+    top:26px;
+}
+
+.camera{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#111;
+    border:2px solid #999;
+    position:absolute;
+    left:49px;
+    top:42px;
+}
+
+.arm{
+    width:36px;
+    height:4px;
+    background:#666;
+    position:absolute;
+    border-radius:10px;
+}
+
+.arm1{
+    left:4px;
+    top:30px;
+    transform:rotate(-18deg);
+}
+
+.arm2{
+    right:4px;
+    top:30px;
+    transform:rotate(18deg);
+}
+
+.arm3{
+    left:4px;
+    bottom:28px;
+    transform:rotate(18deg);
+}
+
+.arm4{
+    right:4px;
+    bottom:28px;
+    transform:rotate(-18deg);
+}
+
+.motor{
+    width:14px;
+    height:14px;
+    background:#444;
+    border-radius:50%;
+    position:absolute;
+    right:-5px;
+    top:-5px;
+}
+
+.propeller{
+    width:28px;
+    height:4px;
+    background:#222;
+    border-radius:10px;
+    position:absolute;
+    left:-7px;
+    animation:spin 0.04s linear infinite;
+}
+
+.propeller2{
+    transform:rotate(90deg);
+}
+
+@keyframes spin{
+
+from{
+    rotate:0deg;
+}
+
+to{
+    rotate:360deg;
+}
+
+}
+
+/* 나무 */
+
+.tree{
+    width:90px;
+    position:absolute;
+    bottom:90px;
+}
+
+.tree-top{
+    width:90px;
+    height:150px;
+    background:
+    radial-gradient(circle at 30% 30%,#7bed9f,#2ed573);
+    border-radius:60px;
+    position:absolute;
+    bottom:55px;
+}
+
+.tree-bottom{
+    width:28px;
+    height:60px;
+    background:
+    linear-gradient(#8b5a2b,#6e3d16);
+    margin:auto;
+    border-radius:10px;
+}
+
+/* 새 */
+
+.bird{
+    position:absolute;
+    font-size:45px;
+    animation:
+    birdFly 0.6s infinite alternate;
+}
+
+@keyframes birdFly{
+
+from{
+    transform:
+    translateY(0px);
+}
+
+to{
+    transform:
+    translateY(-10px);
+}
+
+}
+
+/* 터치 버튼 */
+
+.touch-btn{
+    position:fixed;
+    bottom:25px;
+    right:20px;
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+    color:white;
+    z-index:999;
+    user-select:none;
+}
+
+/* 게임오버 */
+
+.game-over{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+.game-over h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.game-over p{
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    background:white;
+    color:#7d5fff;
+    font-size:20px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 시작화면 -->
+
+<div class="start-screen"
+id="startScreen">
+
+<div class="start-box">
+
+<h1>🚁 드론 러시</h1>
+
+<p>
+터치 / 클릭 / 스페이스바로<br>
+드론을 조종하세요!
+</p>
+
+<button class="start-btn"
+onclick="startGame()">
+START
+</button>
+
+</div>
+
+</div>
+
+<!-- 상단 -->
+
+<div class="top-ui">
+
+<div class="score-box">
+점수 :
+<span id="score">0</span>
+</div>
+
+<div class="life-box"
+id="lifeBox">
+❤️❤️❤️
+</div>
+
+</div>
+
+<!-- 게임 -->
+
+<div class="game-area">
+
+<div class="sun"></div>
+
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+<div class="cloud cloud3">☁️</div>
+
+<div class="ground">
+
+<div class="flower"
+style="left:50px;">
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="center"></div>
+
+</div>
+
+<div class="flower"
+style="left:180px;">
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="center"></div>
+
+</div>
+
+</div>
+
+<!-- 드론 -->
+
+<div class="drone"
+id="drone">
+
+<div class="drone-body"></div>
+
+<div class="camera"></div>
+
+<div class="arm arm1">
+<div class="motor"></div>
+<div class="propeller"></div>
+<div class="propeller propeller2"></div>
+</div>
+
+<div class="arm arm2">
+<div class="motor"></div>
+<div class="propeller"></div>
+<div class="propeller propeller2"></div>
+</div>
+
+<div class="arm arm3">
+<div class="motor"></div>
+<div class="propeller"></div>
+<div class="propeller propeller2"></div>
+</div>
+
+<div class="arm arm4">
+<div class="motor"></div>
+<div class="propeller"></div>
+<div class="propeller propeller2"></div>
+</div>
+
+</div>
+
+<!-- 나무 -->
+
+<div class="tree"
+id="tree">
+
+<div class="tree-top"></div>
+
+<div class="tree-bottom"></div>
+
+</div>
+
+<!-- 새 -->
+
+<div class="bird"
+id="bird">
+🕊️
+</div>
+
+<!-- 게임오버 -->
+
+<div class="game-over"
+id="gameOver">
+
+<h1>GAME OVER</h1>
+
+<p id="finalScore"></p>
+
+<button onclick="restartGame()">
+REPLAY
+</button>
+
+</div>
+
+</div>
+
+<!-- 터치버튼 -->
+
+<div class="touch-btn"
+id="touchBtn">
+⬆️
+</div>
+
+<script>
+
+const drone =
+document.getElementById("drone");
+
+const tree =
+document.getElementById("tree");
+
+const bird =
+document.getElementById("bird");
+
+const scoreText =
+document.getElementById("score");
+
+const lifeBox =
+document.getElementById("lifeBox");
+
+const gameOver =
+document.getElementById("gameOver");
+
+const finalScore =
+document.getElementById("finalScore");
+
+const startScreen =
+document.getElementById("startScreen");
+
+const touchBtn =
+document.getElementById("touchBtn");
+
+let droneTop = 200;
+
+let treeLeft = 700;
+let birdLeft = 1100;
+
+let birdTop = 120;
+
+let score = 0;
+let speed = 6;
+
+let life = 3;
+
+let gameRunning = false;
+
+let hitCooldown = false;
+
+/* 시작 */
+
+function startGame(){
+
+startScreen.style.display =
+"none";
+
+gameRunning = true;
+
+}
+
+/* 점프 */
+
+function jump(){
+
+if(!gameRunning) return;
+
+droneTop -= 70;
+
+if(droneTop < 0){
+
+droneTop = 0;
+
+}
+
+drone.style.top =
+droneTop + "px";
+
+}
+
+/* 모바일 터치 */
+
+document.body.addEventListener(
+"touchstart",
+function(e){
+
+if(!gameRunning) return;
+
+e.preventDefault();
+
+jump();
+
+},
+{passive:false}
+);
+
+/* 클릭 */
+
+document.body.addEventListener(
+"click",
+function(){
+
+if(!gameRunning) return;
+
+jump();
+
+});
+
+/* 키보드 */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+if(event.code === "Space"){
+
+event.preventDefault();
+
+jump();
+
+}
+
+});
+
+/* 버튼 */
+
+touchBtn.addEventListener(
+"touchstart",
+function(e){
+
+e.preventDefault();
+
+jump();
+
+},
+{passive:false}
+);
+
+touchBtn.addEventListener(
+"click",
+function(){
+
+jump();
+
+});
+
+/* 중력 */
+
+setInterval(function(){
+
+if(gameRunning){
+
+droneTop += 4.5;
+
+if(droneTop > 430){
+
+takeDamage();
+
+droneTop = 380;
+
+}
+
+drone.style.top =
+droneTop + "px";
+
+}
+
+},20);
+
+/* 게임 루프 */
+
+setInterval(function(){
+
+if(gameRunning){
+
+treeLeft -= speed;
+
+birdLeft -= speed + 1;
+
+/* 나무 */
+
+if(treeLeft < -120){
+
+score += 2;
+
+scoreText.innerText =
+score;
+
+speed += 0.25;
+
+treeLeft =
+Math.random() * 250 + 700;
+
+}
+
+/* 새 */
+
+if(birdLeft < -100){
+
+birdLeft =
+treeLeft +
+Math.random() * 350 + 280;
+
+birdTop =
+Math.random() * 220 + 20;
+
+}
+
+tree.style.left =
+treeLeft + "px";
+
+bird.style.left =
+birdLeft + "px";
+
+bird.style.top =
+birdTop + "px";
+
+/* 충돌 */
+
+if(
+
+treeLeft < 120 &&
+treeLeft > 20 &&
+droneTop + 60 > 330
+
+){
+
+takeDamage();
+
+}
+
+if(
+
+birdLeft < 120 &&
+birdLeft > 20 &&
+
+droneTop <
+birdTop + 40 &&
+
+droneTop + 60 >
+birdTop
+
+){
+
+takeDamage();
+
+}
+
+}
+
+},20);
+
+/* 데미지 */
+
+function takeDamage(){
+
+if(hitCooldown) return;
+
+hitCooldown = true;
+
+life--;
+
+if(life === 2){
+
+lifeBox.innerHTML =
+"❤️❤️";
+
+}else if(life === 1){
+
+lifeBox.innerHTML =
+"❤️";
+
+}else{
+
+lifeBox.innerHTML =
+"";
+
+}
+
+drone.style.opacity =
+"0.4";
+
+setTimeout(function(){
+
+drone.style.opacity =
+"1";
+
+hitCooldown = false;
+
+},900);
+
+if(life <= 0){
+
+gameRunning = false;
+
+finalScore.innerText =
+"최종 점수 : " + score;
+
+gameOver.style.display =
+"flex";
+
+}
+
+}
+
+/* 다시 시작 */
+
+function restartGame(){
+
+droneTop = 200;
+
+treeLeft = 700;
+birdLeft = 1100;
+
+birdTop = 120;
+
+score = 0;
+speed = 6;
+
+life = 3;
+
+hitCooldown = false;
+
+scoreText.innerText = 0;
+
+lifeBox.innerHTML =
+"❤️❤️❤️";
+
+drone.style.opacity =
+"1";
+
+gameOver.style.display =
+"none";
+
+gameRunning = true;
+
+}
+
+</script>
+
+</body>
+</html>
